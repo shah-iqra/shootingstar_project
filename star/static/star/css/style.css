@@ -1,0 +1,59 @@
+/* পুরো পেজের বেসিক স্টাইল */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* স্ক্রলবার লুকানোর জন্য */
+    background-color: #000; /* কালো আকাশ */
+}
+
+/* আকাশের কন্টেইনার */
+.night-sky {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%); /* আকাশের জন্য সুন্দর গ্রেডিয়েন্ট */
+    overflow: hidden;
+}
+
+/* শুটিং স্টারের মূল ডিজাইন */
+span.star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.1), 
+                0 0 0 8px rgba(255,255,255,0.1), 
+                0 0 20px rgba(255,255,255,1);
+    animation: animate 3s linear; /* অ্যানিমেশন সেট করা */
+    opacity: 0; /* শুরুতে অদৃশ্য থাকবে */
+    pointer-events: none; /* মাউস ক্লিকের সমস্যা এড়াতে */
+}
+
+/* তারার লেজ (Tail) তৈরি করা */
+span.star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px; /* লেজের দৈর্ঘ্য */
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent); /* সাদা থেকে স্বচ্ছ গ্রেডিয়েন্ট */
+}
+
+/* অ্যানিমেশন কীফ্রেম - তারাটি কীভাবে নড়বে */
+@keyframes animate {
+    0% {
+        transform: rotate(315deg) translateX(0); /* শুরু: ডান কোণাকুণি */
+        opacity: 1; /* দৃশ্যমান হবে */
+    }
+    70% {
+        opacity: 1; /* ৭০% সময় পর্যন্ত দৃশ্যমান থাকবে */
+    }
+    100% {
+        transform: rotate(315deg) translateX(-1500px); /* শেষ: অনেক দূর বামে চলে যাবে */
+        opacity: 0; /* অদৃশ্য হয়ে যাবে */
+    }
+}
