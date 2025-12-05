@@ -3,30 +3,31 @@ function createSootingStar() {
     const star = document.createElement('span');
     star.classList.add('star');
 
-    // তারাটি স্ক্রিনের কোথায় শুরু হবে তা র‍্যান্ডমভাবে নির্ধারণ করা
-    // আমরা চাই তারাগুলো মূলত ওপরের ডান দিক থেকে আসুক
-    let startY = Math.random() * window.innerHeight / 2; // ওপরের অর্ধেকের মধ্যে
-    let startX = window.innerWidth - (Math.random() * window.innerWidth / 3); // ডানদিকের এক-তৃতীয়াংশের মধ্যে
+    // পজিশন সেট করা
+    let startY = Math.random() * window.innerHeight / 2; 
+    let startX = window.innerWidth - (Math.random() * window.innerWidth / 4); // আরও একটু ডান দিকে চাপানো হয়েছে
 
     star.style.top = startY + 'px';
     star.style.left = startX + 'px';
 
-    // তারার আকার একটু ছোট-বড় করা (বৈচিত্র্যের জন্য)
-    let size = Math.random() * 1.5 + 0.5; // 0.5 থেকে 2 এর মধ্যে স্কেল
-    star.style.transform += ` scale(${size})`;
+    // সাইজ র‍্যান্ডম করা (CSS এর transform কে ওভাররাইট না করার জন্য সতর্ক থাকতে হবে)
+    // আমরা সাইজ স্কেল করার বদলে width/height এবং box-shadow দিয়ে কন্ট্রোল করতে পারি,
+    // অথবা আলাদা ভেরিয়েবল দিয়ে স্কেল করতে পারি। সহজ উপায়ে:
+    
+    let size = Math.random() * 1 + 0.5; // ছোট বড় করা
+    star.style.width = (4 * size) + 'px';
+    star.style.height = (4 * size) + 'px';
 
-    // তারার গতিবেগ র‍্যান্ডম করা (Duration)
-    let duration = Math.random() * 2 + 1; // ১ থেকে ৩ সেকেন্ডের মধ্যে
+    // ডিউরেশন র‍্যান্ডম করা
+    let duration = Math.random() * 2 + 1.5; 
     star.style.animationDuration = duration + 's';
 
-    // তারাটি আকাশে যোগ করা
     sky.appendChild(star);
 
-    // অ্যানিমেশন শেষ হওয়ার পর তারাটি HTML থেকে মুছে ফেলা (নাহলে ব্রাউজার স্লো হয়ে যাবে)
     setTimeout(() => {
         star.remove();
-    }, duration * 1000); // duration সেকেন্ড পর মুছবে
+    }, duration * 1000);
 }
 
-// প্রতি ২০০ মিলিসেকেন্ড পর পর একটি নতুন তারা তৈরি হবে
-setInterval(createSootingStar, 200);
+// তারা তৈরির গতি
+setInterval(createSootingStar, 400); // প্রতি ৪০০ms এ একটি তারা (বেশি দিলে হিজিবিজি লাগবে)
