@@ -1,9 +1,9 @@
-/* পুরো পেজের বেসিক স্টাইল */
+/* বেসিক রিসেট */
 body {
     margin: 0;
     padding: 0;
-    overflow: hidden; /* স্ক্রলবার লুকানোর জন্য */
-    background-color: #000; /* কালো আকাশ */
+    overflow: hidden;
+    background-color: #000;
 }
 
 /* আকাশের কন্টেইনার */
@@ -11,11 +11,85 @@ body {
     position: relative;
     width: 100%;
     height: 100vh;
-    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%); /* আকাশের জন্য সুন্দর গ্রেডিয়েন্ট */
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
     overflow: hidden;
 }
 
-/* শুটিং স্টারের মূল ডিজাইন */
+/* ====================
+   চাঁদের ডিজাইন (Moon)
+   ==================== */
+.moon {
+    position: absolute;
+    top: 50px;
+    right: 100px; /* ডান দিকে থাকবে */
+    width: 80px;
+    height: 80px;
+    background: #fdfdfd;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #fff, 
+                0 0 50px #ffdfba, 
+                0 0 90px #ffdfba; /* উজ্জ্বল গ্লো */
+    z-index: 2; /* মেঘের নিচে কিন্তু তারার উপরে (যদি দরকার হয়) */
+}
+
+/* ====================
+   মেঘের ডিজাইন (Clouds)
+   ==================== */
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15); /* হালকা স্বচ্ছ */
+    border-radius: 50px;
+    z-index: 3; /* চাঁদের উপরে ভাসবে */
+    pointer-events: none;
+}
+
+/* মেঘের শেপ তৈরি করার জন্য pseudo-elements */
+.cloud::after, .cloud::before {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+/* Cloud 1 */
+.cloud-1 {
+    width: 200px; height: 60px;
+    top: 150px; left: -200px;
+    animation: floating 40s linear infinite;
+}
+.cloud-1::after { width: 80px; height: 80px; top: -40px; left: 30px; }
+.cloud-1::before { width: 100px; height: 100px; top: -50px; left: 80px; }
+
+/* Cloud 2 (একটু ছোট এবং দ্রুত) */
+.cloud-2 {
+    width: 150px; height: 50px;
+    top: 300px; left: -150px;
+    animation: floating 55s linear infinite reverse; /* উল্টো দিক থেকে আসবে না, শুধু ডিলে বোঝাতে */
+    opacity: 0.6;
+}
+.cloud-2::after { width: 60px; height: 60px; top: -30px; left: 20px; }
+.cloud-2::before { width: 70px; height: 70px; top: -40px; left: 60px; }
+
+/* Cloud 3 (নিচে এবং বড়) */
+.cloud-3 {
+    width: 300px; height: 80px;
+    top: 80px; left: -300px;
+    animation: floating 60s linear infinite;
+    animation-delay: -20s; /* আগেই স্ক্রিনে থাকবে */
+    opacity: 0.4;
+}
+.cloud-3::after { width: 100px; height: 100px; top: -50px; left: 50px; }
+.cloud-3::before { width: 120px; height: 120px; top: -70px; left: 120px; }
+
+/* মেঘের অ্যানিমেশন */
+@keyframes floating {
+    0% { transform: translateX(-300px); }
+    100% { transform: translateX(110vw); } /* পুরো স্ক্রিন পার হবে */
+}
+
+/* ====================
+   শুটিং স্টার (আগের কোডই, একটু অপটিমাইজড)
+   ==================== */
 span.star {
     position: absolute;
     top: 50%;
@@ -27,33 +101,32 @@ span.star {
     box-shadow: 0 0 0 4px rgba(255,255,255,0.1), 
                 0 0 0 8px rgba(255,255,255,0.1), 
                 0 0 20px rgba(255,255,255,1);
-    animation: animate 3s linear; /* অ্যানিমেশন সেট করা */
-    opacity: 0; /* শুরুতে অদৃশ্য থাকবে */
-    pointer-events: none; /* মাউস ক্লিকের সমস্যা এড়াতে */
+    animation: animate 3s linear;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1; /* সবার নিচে */
 }
 
-/* তারার লেজ (Tail) তৈরি করা */
 span.star::before {
     content: '';
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 300px; /* লেজের দৈর্ঘ্য */
+    width: 300px;
     height: 1px;
-    background: linear-gradient(90deg, #fff, transparent); /* সাদা থেকে স্বচ্ছ গ্রেডিয়েন্ট */
+    background: linear-gradient(90deg, #fff, transparent);
 }
 
-/* অ্যানিমেশন কীফ্রেম - তারাটি কীভাবে নড়বে */
 @keyframes animate {
     0% {
-        transform: rotate(315deg) translateX(0); /* শুরু: ডান কোণাকুণি */
-        opacity: 1; /* দৃশ্যমান হবে */
+        transform: rotate(315deg) translateX(0);
+        opacity: 1;
     }
     70% {
-        opacity: 1; /* ৭০% সময় পর্যন্ত দৃশ্যমান থাকবে */
+        opacity: 1;
     }
     100% {
-        transform: rotate(315deg) translateX(-1500px); /* শেষ: অনেক দূর বামে চলে যাবে */
-        opacity: 0; /* অদৃশ্য হয়ে যাবে */
+        transform: rotate(315deg) translateX(-1500px);
+        opacity: 0;
     }
 }
